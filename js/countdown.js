@@ -1,11 +1,11 @@
-// Dr. Doom countdown: a floating trigger that opens a full-screen countdown overlay.
+// Dr. Doom countdown (Avengers Doomsday): floating trigger, full-screen overlay, background video and music.
 // The target is a fixed UTC instant, so every visitor sees the same remaining time in any timezone.
 (function () {
   'use strict';
 
-  // 12:00 AM on December 18, 2026 in Bangladesh (UTC+6) is 6:00 PM on December 17, 2026 in UTC.
+  // 11:00 AM on December 17, 2027 in Bangladesh (UTC+6) is 5:00 AM on December 17, 2027 in UTC.
   // To change the date, edit this one line.
-  var TARGET_MS = Date.UTC(2026, 11, 18, 5, 0, 0);
+  var TARGET_MS = Date.UTC(2027, 11, 17, 5, 0, 0);
 
   var SECOND = 1000;
   var MINUTE = 60 * SECOND;
@@ -17,6 +17,7 @@
   var closeButton = document.getElementById('doom-close');
   if (!fab || !overlay || !closeButton) return;
 
+  var video = overlay.querySelector('.doom-overlay__video');
   var doneMessage = overlay.querySelector('.doom-overlay__done');
   var numbers = {
     days: overlay.querySelector('[data-unit="days"]'),
@@ -37,14 +38,13 @@
   // Tick sound: a very short clip played once every second while the overlay is open.
   var tickSound = new Audio('audio/tick.mp3');
   tickSound.volume = 0.4;
-  tickSound.preload = 'auto'; // Tiny file, so load it early to avoid a delay on the first tick
+  tickSound.preload = 'auto';
 
   function pad(value) {
     return value < 10 ? '0' + value : String(value);
   }
 
-  // Remaining time is always computed from the clock, never counted down from a stored value,
-  // so reopening, refreshing or a backgrounded tab cannot make it drift or restart.
+  // Always computed from the clock, so reopening, refreshing or a backgrounded tab cannot make it drift.
   function remainingMs() {
     return Math.max(0, TARGET_MS - Date.now());
   }
@@ -62,12 +62,12 @@
     doneMessage.hidden = remaining > 0;
 
     if (remaining === 0) {
-      timerId = null; // Reached the target: stop the loop, the display stays at zero
+      timerId = null; // Target reached: stop the loop, the display stays at zero
       return;
     }
 
-    tickSound.currentTime = 0; // Restart the clip so every second gets a fresh tick
-    tickSound.play().catch(function () {}); // If the file is missing or blocked, the page still works
+    tickSound.currentTime = 0;
+    tickSound.play().catch(function () {}); // A missing or blocked file never breaks the page
 
     // TARGET_MS falls on a whole second, so the digits change exactly when remaining % 1000 reaches 0
     timerId = window.setTimeout(tick, remaining % SECOND || SECOND);
@@ -87,7 +87,8 @@
     document.documentElement.classList.add('doom-open');
     fab.setAttribute('aria-expanded', 'true');
     stopTimer(); // Never run two loops at once
-    audio.play().catch(function () {}); // Start music inside the click, so the browser allows it
+    if (video) video.play().catch(function () {});
+    audio.play().catch(function () {}); // Started inside the click, so the browser allows it
     tick();
     closeButton.focus({ preventScroll: true });
   }
@@ -95,7 +96,8 @@
   function close() {
     if (!isOpen) return;
     isOpen = false;
-    stopTimer(); // No timer runs while the overlay is closed
+    stopTimer();
+    if (video) video.pause();
     audio.pause();
     overlay.classList.remove('is-open');
     document.documentElement.classList.remove('doom-open');
@@ -112,8 +114,7 @@
     if (event.key === 'Escape') {
       close();
     } else if (event.key === 'Tab') {
-      // Keep keyboard focus inside the overlay: its only control is the close button
-      event.preventDefault();
+      event.preventDefault(); // The close button is the only control, so focus stays on it
       closeButton.focus();
     }
   });
