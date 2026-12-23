@@ -1,16 +1,20 @@
-// Dr. Doom countdown (Avengers Doomsday): floating trigger, full-screen overlay, background video and music.
-// The target is a fixed UTC instant, so every visitor sees the same remaining time in any timezone.
+// Dr. Doom countdown (Avengers Doomsday): floating trigger, full-screen overlay, background video and sounds.
+// The target is a fixed instant, so every visitor sees the same countdown in any timezone.
 (function () {
   'use strict';
 
   // 11:00 AM on December 17, 2027 in Bangladesh (UTC+6) is 5:00 AM on December 17, 2027 in UTC.
   // To change the date, edit this one line.
   var TARGET_MS = Date.UTC(2027, 11, 17, 5, 0, 0);
+  var BD_OFFSET_MS = 6 * 60 * 60 * 1000; // Bangladesh is UTC+6
 
   var SECOND = 1000;
   var MINUTE = 60 * SECOND;
   var HOUR = 60 * MINUTE;
   var DAY = 24 * HOUR;
+
+  var UNITS = ['years', 'months', 'days', 'hours', 'minutes', 'seconds'];
+  var ZERO = { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
   var fab = document.getElementById('doom-fab');
   var overlay = document.getElementById('doom-countdown');
@@ -19,46 +23,87 @@
 
   var video = overlay.querySelector('.doom-overlay__video');
   var doneMessage = overlay.querySelector('.doom-overlay__done');
-  var numbers = {
-    days: overlay.querySelector('[data-unit="days"]'),
-    hours: overlay.querySelector('[data-unit="hours"]'),
-    minutes: overlay.querySelector('[data-unit="minutes"]'),
-    seconds: overlay.querySelector('[data-unit="seconds"]'),
-  };
+  var numbers = {};
+  UNITS.forEach(function (unit) {
+    numbers[unit] = overlay.querySelector('[data-unit="' + unit + '"]');
+  });
 
   var timerId = null;
   var isOpen = false;
 
-  // Background music: only downloads and plays once the overlay is opened.
+  // Sounds. A missing or unsupported file is reported in the console; the page keeps working.
   var audio = new Audio('audio/doomsday.mp3');
   audio.loop = true;
   audio.volume = 0.5;
   audio.preload = 'none';
 
-  // Tick sound: a very short clip played once every second while the overlay is open.
   var tickSound = new Audio('audio/tick.mp3');
   tickSound.volume = 0.4;
   tickSound.preload = 'auto';
+  var tickWarned = false;
+
+  if (video) {
+    var source = video.querySelector('source');
+    if (source) {
+      source.addEventListener('error', function () {
+        console.warn('Background video not found: check assets/video/doom-background.mp4 (MP4, H.264).');
+      });
+    }
+  }
 
   function pad(value) {
     return value < 10 ? '0' + value : String(value);
   }
 
-  // Always computed from the clock, so reopening, refreshing or a backgrounded tab cannot make it drift.
-  function remainingMs() {
-    return Math.max(0, TARGET_MS - Date.now());
+  // Years, months, days, hours, minutes and seconds left, counted on the Bangladesh calendar.
+  // Both times are shifted by UTC+6 and read with UTC getters, so the visitor's timezone has no effect.
+  function calendarRemaining(now) {
+    var startMs = now + BD_OFFSET_MS;
+    var endMs = TARGET_MS + BD_OFFSET_MS;
+    var start = new Date(startMs);
+
+    function startPlusMonths(count) {
+      return Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + count, start.getUTCDate(),
+        start.getUTCHours(), start.getUTCMinutes(), start.getUTCSeconds());
+    }
+
+    var end = new Date(endMs);
+    var months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + (end.getUTCMonth() - start.getUTCMonth());
+    var anchor = startPlusMonths(months);
+    if (anchor > endMs) {
+      months -= 1;
+      anchor = startPlusMonths(months);
+    }
+
+    var rest = endMs - anchor;
+    return {
+      years: Math.floor(months / 12),
+      months: months % 12,
+      days: Math.floor(rest / DAY),
+      hours: Math.floor((rest % DAY) / HOUR),
+      minutes: Math.floor((rest % HOUR) / MINUTE),
+      seconds: Math.floor((rest % MINUTE) / SECOND)
+    };
   }
 
-  function paint(remaining) {
-    numbers.days.textContent = pad(Math.floor(remaining / DAY));
-    numbers.hours.textContent = pad(Math.floor((remaining % DAY) / HOUR));
-    numbers.minutes.textContent = pad(Math.floor((remaining % HOUR) / MINUTE));
-    numbers.seconds.textContent = pad(Math.floor((remaining % MINUTE) / SECOND));
+  function paint(parts) {
+    UNITS.forEach(function (unit) {
+      numbers[unit].textContent = pad(parts[unit]);
+    });
+  }
+
+  function playTick() {
+    tickSound.currentTime = 0;
+    tickSound.play().catch(function (error) {
+      if (!tickWarned) console.warn('Tick sound not played: check audio/tick.mp3', error);
+      tickWarned = true;
+    });
   }
 
   function tick() {
-    var remaining = remainingMs();
-    paint(remaining);
+    var now = Date.now();
+    var remaining = Math.max(0, TARGET_MS - now);
+    paint(remaining > 0 ? calendarRemaining(now) : ZERO);
     doneMessage.hidden = remaining > 0;
 
     if (remaining === 0) {
@@ -66,8 +111,7 @@
       return;
     }
 
-    tickSound.currentTime = 0;
-    tickSound.play().catch(function () {}); // A missing or blocked file never breaks the page
+    playTick();
 
     // TARGET_MS falls on a whole second, so the digits change exactly when remaining % 1000 reaches 0
     timerId = window.setTimeout(tick, remaining % SECOND || SECOND);
@@ -87,8 +131,10 @@
     document.documentElement.classList.add('doom-open');
     fab.setAttribute('aria-expanded', 'true');
     stopTimer(); // Never run two loops at once
-    if (video) video.play().catch(function () {});
-    audio.play().catch(function () {}); // Started inside the click, so the browser allows it
+    if (video) {
+      video.play().catch(function (error) { console.warn('Background video did not play:', error); });
+    }
+    audio.play().catch(function (error) { console.warn('Music did not play: check audio/doomsday.mp3', error); });
     tick();
     closeButton.focus({ preventScroll: true });
   }
