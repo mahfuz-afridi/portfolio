@@ -1,12 +1,10 @@
 /* =====================================================
-   countdown.css: Dr. Doom countdown (floating trigger + full-screen overlay)
+   countdown.css: countdown (floating trigger + full-screen overlay)
    Self-contained palette, so it looks the same in the light and dark site theme.
    ===================================================== */
 
 /* ----- Floating trigger (bottom-right) ----- */
 .doom-fab {
-  --doom-green: #39ff14;
-
   position: fixed;
   right: max(18px, env(safe-area-inset-right, 0px));
   bottom: max(18px, env(safe-area-inset-bottom, 0px));
@@ -19,7 +17,6 @@
   border: 1px solid rgba(57, 255, 20, 0.25);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 35%, #173a1d 0%, #060d08 72%);
-  color: var(--doom-green);
   cursor: pointer;
   box-shadow: 0 0 12px rgba(57, 255, 20, 0.12);
   transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease,
@@ -38,30 +35,15 @@
 }
 
 .doom-fab:focus-visible {
-  outline: 2px solid var(--doom-green);
+  outline: 2px solid #39ff14;
   outline-offset: 4px;
 }
 
-.doom-fab__icon {
-  width: 28px;
-  height: 28px;
-  filter: drop-shadow(0 0 4px rgba(57, 255, 20, 0.45));
-}
-
-.doom-fab__shape {
-  fill: #0b1a0e;
-  stroke: rgba(57, 255, 20, 0.55);
-  stroke-width: 1.5;
-}
-
-.doom-fab__eyes {
-  fill: var(--doom-green);
-}
-
-.doom-fab__grille {
-  stroke: rgba(57, 255, 20, 0.6);
-  stroke-width: 1.5;
-  stroke-linecap: round;
+.doom-fab__img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
 }
 
 /* Fade the trigger away while the overlay is open; it returns on close */
@@ -96,25 +78,35 @@ html.doom-open {
   visibility: visible;
 }
 
-/* Background layers */
+/* Clips the background layers so they cannot make the overlay scroll */
+.doom-overlay__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .doom-overlay__bg,
 .doom-overlay__shade,
 .doom-overlay__fog,
-.doom-overlay__scan {
+.doom-overlay__scan,
+.doom-overlay__video {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-/* The Doom background image is optional: put it at assets/images/doom-background.jpg.
-   Without it, the radial gradient below is the background. */
+/* Base gradient: visible when the video is missing */
 .doom-overlay__bg {
-  --doom-bg-pos: center;
+  background: radial-gradient(ellipse at 50% 35%, #123419 0%, #050a06 58%, #000 100%);
+}
 
-  inset: -3%;
-  background:
-    url('../assets/images/doom-bg.jpg') var(--doom-bg-pos) / cover no-repeat,
-    radial-gradient(ellipse at 50% 35%, #123419 0%, #050a06 58%, #000 100%);
+/* Background video: src is set in index.html. Covers the screen, centred */
+.doom-overlay__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .doom-overlay__shade {
@@ -135,37 +127,24 @@ html.doom-open {
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.35) 2px 3px);
 }
 
-/* Slow zoom on the background while the overlay is open */
-.doom-overlay.is-open .doom-overlay__bg {
+/* Slow zoom on the video while the overlay is open */
+.doom-overlay.is-open .doom-overlay__video {
   animation: doom-zoom 14s ease-out both;
 }
 
 @keyframes doom-zoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
 }
 
 @keyframes doom-fog {
-  from {
-    transform: translate3d(-6%, -2%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(6%, 3%, 0) scale(1.12);
-  }
+  from { transform: translate3d(-6%, -2%, 0) scale(1); }
+  to   { transform: translate3d(6%, 3%, 0) scale(1.12); }
 }
 
 @keyframes doom-sep {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
 }
 
 /* Close button */
@@ -243,27 +222,26 @@ html.doom-open {
   min-width: 0;
 }
 
+/* Timer: muted off-white */
 .doom-unit__num {
   display: block;
   min-width: 2ch;
   font: 700 clamp(2.6rem, 9vw, 7.5rem)/1 'Orbitron', 'Inter', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  color: #f0fff0;
-  text-shadow: 0 0 6px rgba(57, 255, 20, 0.55), 0 0 22px rgba(57, 255, 20, 0.3),
-    0 0 60px rgba(57, 255, 20, 0.14);
+  color: #d9d9d4;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.18), 0 0 30px rgba(255, 255, 255, 0.08);
 }
 
 .doom-unit__label {
   font: 600 0.72rem/1 'Inter', system-ui, sans-serif;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(200, 255, 190, 0.7);
+  color: rgba(217, 217, 212, 0.6);
 }
 
 .doom-timer__sep {
   font: 700 clamp(2rem, 6vw, 5rem)/1 'Orbitron', 'Inter', system-ui, sans-serif;
-  color: rgba(57, 255, 20, 0.6);
-  text-shadow: 0 0 14px rgba(57, 255, 20, 0.5);
+  color: rgba(217, 217, 212, 0.55);
   animation: doom-sep 2s ease-in-out infinite;
 }
 
@@ -287,8 +265,8 @@ html.doom-open {
 
 /* Phones: units in a 2 x 2 grid, colons hidden so nothing crowds */
 @media (max-width: 640px) {
-  .doom-overlay__bg {
-    --doom-bg-pos: 62% center;
+  .doom-overlay__video {
+    object-position: 62% center;
   }
 
   .doom-timer {
@@ -314,12 +292,16 @@ html.doom-open {
   }
 }
 
-/* ----- Reduced motion: no drifting, zooming or pulsing ----- */
+/* ----- Reduced motion: no drifting, zooming, pulsing or video ----- */
 @media (prefers-reduced-motion: reduce) {
   .doom-overlay__fog,
   .doom-timer__sep,
-  .doom-overlay.is-open .doom-overlay__bg {
+  .doom-overlay.is-open .doom-overlay__video {
     animation: none;
+  }
+
+  .doom-overlay__video {
+    display: none;
   }
 
   .doom-fab,
