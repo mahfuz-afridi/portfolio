@@ -323,9 +323,4 @@ html.doom-open {
   }
 }
 
-/* Background image. Gradient ta image na thakle fallback hisabe kaj korbe */
-.doom-overlay__bg {
-  background:
-    url('..assets/images/thor.jpg') center / cover no-repeat,
-    radial-gradient(ellipse at 50% 35%, #123419 0%, #050a06 58%, #000 100%);
-}
+
