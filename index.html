@@ -3,31 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Afridi | Web Developer &amp; Designer Portfolio</title>
-  <meta name="description" content="Personal portfolio of Afridi, a student and aspiring web developer building modern, responsive websites.">
+  <title>YOUR_NAME | Web Developer &amp; Designer Portfolio</title>
+  <meta name="description" content="Personal portfolio of YOUR_NAME, a student and aspiring web developer building modern, responsive websites.">
   <meta name="theme-color" content="#050B16">
 
   <!-- Social sharing. Replace YOUR_SITE_URL after you deploy, and use a real image. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Afridi | Web Developer &amp; Designer">
-  <meta property="og:description" content="Modern, responsive web projects and experiments by Afridi.">
+  <meta property="og:title" content="YOUR_NAME | Web Developer &amp; Designer">
+  <meta property="og:description" content="Modern, responsive web projects and experiments by YOUR_NAME.">
   <meta property="og:image" content="YOUR_SITE_URL/assets/images/profile-placeholder.svg">
   <meta property="og:url" content="YOUR_SITE_URL">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Afridi | Web Developer &amp; Designer">
-  <meta name="twitter:description" content="Modern, responsive web projects and experiments by Afridi.">
+  <meta name="twitter:title" content="YOUR_NAME | Web Developer &amp; Designer">
+  <meta name="twitter:description" content="Modern, responsive web projects and experiments by YOUR_NAME.">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
   <!-- Optional web fonts. If they fail to load, the system fonts in style.css are used. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Caveat:wght@600&amp;family=Dancing+Script:wght@700&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Caveat:wght@600&amp;display=swap">
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/countdown.css">
 
   <!-- Data files first, then behavior. All scripts are classic scripts, so the site works from file:// -->
   <script src="js/config.js" defer></script>
@@ -36,29 +35,8 @@
   <script src="js/navigation.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/countdown.js" defer></script>
 </head>
 <body>
-
-  <!-- Intro screen: removed from the page by js/main.js when it finishes -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__glow"></div>
-    <div class="intro__stage">
-      <span class="intro__name" data-bind="name">Afridi</span>
-
-      <svg class="intro__line" viewBox="0 0 400 30" focusable="false">
-        <defs>
-          <linearGradient id="intro-line-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#6d4ae0" stop-opacity="0"/>
-            <stop offset="0.35" stop-color="#8b5cf6"/>
-            <stop offset="0.7" stop-color="#a78bfa"/>
-            <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path pathLength="1" d="M6 20 C 70 4, 130 30, 205 13 S 320 6, 394 16"/>
-      </svg>
-    </div>
-  </div>
 
   <!-- Icon sprite: every icon on the page is drawn from here with <use href="#i-name"> -->
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
@@ -101,8 +79,8 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Back to top">
-        <span class="brand__logo" aria-hidden="true" data-bind="initials">AF</span>
-        <span class="brand__name" data-bind="name">Afridi</span>
+        <span class="brand__logo" aria-hidden="true" data-bind="initials">YN</span>
+        <span class="brand__name" data-bind="name">YOUR_NAME</span>
       </a>
 
       <ul class="nav__menu" id="nav-menu">
@@ -132,9 +110,9 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <span class="badge">Hello, I'm</span>
-          <h1 class="hero__title" id="hero-title"><span class="accent" data-bind="name">Afridi</span></h1>
+          <h1 class="hero__title" id="hero-title"><span class="accent" data-bind="name">YOUR_NAME</span></h1>
           <p class="hero__role" data-bind="title">Web Developer &amp; Designer</p>
-          <p class="hero__intro" data-bind="intro">I’m a student learning web development. I enjoy turning ideas into clean, responsive websites and I’m always practicing something new.</p>
+          <p class="hero__intro" data-bind="intro">Write one or two sentences here about what you build and what you are learning. (Sample text: edit it in js/config.js.)</p>
 
           <div class="hero__cta">
             <a class="btn btn--primary" href="#projects">View My Projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
@@ -151,9 +129,9 @@
           <div class="hero__dot hero__dot--a" aria-hidden="true"></div>
           <div class="hero__dot hero__dot--b" aria-hidden="true"></div>
           <div class="hero__portrait">
-            <img src="assets/images/a.png" alt="Portrait of Afridi" width="600" height="700" fetchpriority="high">
+            <img src="assets/images/about-placeholder.png" alt="Portrait of YOUR_NAME (placeholder image, replace with your photo)" width="600" height="700" fetchpriority="high">
           </div>
-          <span class="hero__note" aria-hidden="true">Afridi</span>
+          <span class="hero__note" aria-hidden="true">Creative mind</span>
         </div>
       </div>
     </section>
@@ -163,7 +141,7 @@
       <div class="container about__grid">
         <div class="about__media reveal">
           <div class="about__frame">
-            <img src="assets/images/about-placeholder 3.png" alt="Secondary portrait of Afridi" width="600" height="700" loading="lazy">
+            <img src="assets/images/about-placeholder.png" alt="Secondary portrait of YOUR_NAME (placeholder image, replace with your photo)" width="600" height="700" loading="lazy">
           </div>
         </div>
 
@@ -173,27 +151,31 @@
             <h2 class="section-title__heading" id="about-title">Who Am I?</h2>
           </header>
 
-          <p class="about__text">Hi! I'm a passionate learner who enjoys exploring technology and creating modern, user-friendly websites. I love turning creative ideas into reality through clean design and simple, functional code.</p>
-          <p class="about__text">I'm always eager to learn new skills, improve my problem-solving abilities, and build projects that make a difference. My goal is to grow as a developer and create meaningful digital experiences.</p>
+          <p class="about__text">SAMPLE TEXT: Introduce yourself in two or three sentences. Mention what you study and what motivates you.</p>
+          <p class="about__text">SAMPLE TEXT: Describe how you like to work, what you enjoy building, and what you want to learn next.</p>
 
           <ul class="about__highlights">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Always eager to learn new technologies and improve my skills.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Focused on writing clean code and creating user-friendly designs.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Passionate about problem-solving and building creative projects.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>SAMPLE: Work-style highlight one</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>SAMPLE: Work-style highlight two</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>SAMPLE: Work-style highlight three</span></li>
           </ul>
 
           <ul class="info-cards">
             <li class="info-card">
               <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
-              <div><p class="info-card__label">Location</p><p class="info-card__value" data-bind="location">Chattram</p></div>
+              <div><p class="info-card__label">Location</p><p class="info-card__value" data-bind="location">YOUR_LOCATION</p></div>
             </li>
             <li class="info-card">
               <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
-              <div><p class="info-card__label">Education</p><p class="info-card__value">HSc 2nd year at BAFSC</p></div>
+              <div><p class="info-card__label">Education</p><p class="info-card__value">YOUR_EDUCATION</p></div>
+            </li>
+            <li class="info-card">
+              <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+              <div><p class="info-card__label">Interests</p><p class="info-card__value">YOUR_INTERESTS</p></div>
             </li>
             <li class="info-card">
               <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"></use></svg></span>
-              <div><p class="info-card__label">Experience</p><p class="info-card__value">0 year work Experience</p></div>
+              <div><p class="info-card__label">Experience</p><p class="info-card__value">YOUR_EXPERIENCE_SUMMARY</p></div>
             </li>
           </ul>
         </div>
@@ -207,6 +189,7 @@
           <span class="section-title__label">My Skills</span>
           <h2 class="section-title__heading" id="skills-title">Tools I Work With</h2>
         </header>
+        <p class="section__note reveal">Sample list. Edit, add, or remove cards in index.html so they match your real skills.</p>
 
         <ul class="skills-grid">
           <li class="skill-card reveal"><span class="skill-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"></use></svg></span><span class="skill-card__name">HTML</span></li>
@@ -228,6 +211,7 @@
           <span class="section-title__label">My Work</span>
           <h2 class="section-title__heading" id="projects-title">Featured Projects</h2>
         </header>
+        <p class="section__note reveal">These are clearly marked sample projects. Edit js/projects.js to show your own.</p>
 
         <!-- Cards are generated from js/projects.js -->
         <div class="projects-grid" id="projects-grid">
@@ -243,16 +227,41 @@
           <span class="section-title__label">Resume</span>
           <h2 class="section-title__heading" id="resume-title">Education &amp; Experience</h2>
         </header>
+        <p class="section__note reveal">All entries below are placeholders. Replace them in index.html with your own, and remove any card you do not need.</p>
 
         <div class="resume__grid">
           <article class="timeline-card reveal">
             <h3 class="timeline-card__heading">Education</h3>
             <ul class="timeline">
               <li class="timeline__item">
-                <p class="timeline__period">2025-2027</p>
-                <h4 class="timeline__title">HSC</h4>
-                <p class="timeline__place">BAF Shaheen College Chattogram</p>
-                <p class="timeline__text">Passed SSC from ALS.</p>
+                <p class="timeline__period">YEAR - YEAR</p>
+                <h4 class="timeline__title">YOUR_DEGREE_OR_PROGRAM</h4>
+                <p class="timeline__place">YOUR_SCHOOL_OR_UNIVERSITY</p>
+                <p class="timeline__text">SAMPLE: Short note on your studies or relevant coursework.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <h3 class="timeline-card__heading">Experience</h3>
+            <ul class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__period">YEAR - YEAR</p>
+                <h4 class="timeline__title">YOUR_ROLE</h4>
+                <p class="timeline__place">YOUR_ORGANIZATION</p>
+                <p class="timeline__text">SAMPLE: Short note on what you did. Delete this card if you have none yet.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <h3 class="timeline-card__heading">Achievements &amp; Certifications</h3>
+            <ul class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__period">YEAR</p>
+                <h4 class="timeline__title">YOUR_CERTIFICATE_OR_ACHIEVEMENT</h4>
+                <p class="timeline__place">ISSUER</p>
+                <p class="timeline__text">SAMPLE: Delete this card if you have nothing to show yet.</p>
               </li>
             </ul>
           </article>
@@ -281,7 +290,7 @@
           <ul class="contact__list">
             <li>
               <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
-              <a href="#contact" id="contact-email" data-bind="email">laufey.e661@gmail.com</a>
+              <a href="#contact" id="contact-email" data-bind="email">YOUR_EMAIL</a>
             </li>
             <li id="contact-phone-item" hidden>
               <span class="info-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
@@ -336,11 +345,11 @@
   <footer class="site-footer">
     <div class="container footer__inner">
       <a class="brand" href="#home" aria-label="Back to top">
-        <span class="brand__logo" aria-hidden="true" data-bind="initials">AF</span>
-        <span class="brand__name" data-bind="name">Afridi</span>
+        <span class="brand__logo" aria-hidden="true" data-bind="initials">YN</span>
+        <span class="brand__name" data-bind="name">YOUR_NAME</span>
       </a>
 
-      <p class="footer__copy">&copy; <span data-year>2026</span> <span data-bind="name">Afridi</span>. All rights reserved.</p>
+      <p class="footer__copy">&copy; <span data-year>2026</span> <span data-bind="name">YOUR_NAME</span>. All rights reserved.</p>
 
       <div class="footer__right">
         <ul class="social-links" data-socials aria-label="Social profiles"></ul>
@@ -348,47 +357,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ================= COUNTDOWN: floating trigger and full-screen overlay (behaviour in js/countdown.js) ================= -->
-  <button type="button" class="doom-fab" id="doom-fab" aria-controls="doom-countdown" aria-expanded="false" aria-label="Open the countdown to 17 December 2027" hidden>
-    <img class="doom-fab__img" src="assets/images/avengers-logo.png" alt="" aria-hidden="true">
-  </button>
-
-  <div class="doom-overlay" id="doom-countdown" role="dialog" aria-modal="true" aria-labelledby="doom-title">
-    <div class="doom-overlay__stage" aria-hidden="true">
-      <div class="doom-overlay__bg"></div>
-      <video class="doom-overlay__video" muted loop playsinline preload="none">
-        <source src="assets/video/doom-background.mp4" type="video/mp4">
-      </video>
-      <div class="doom-overlay__shade"></div>
-      <div class="doom-overlay__fog"></div>
-      <div class="doom-overlay__scan"></div>
-    </div>
-
-    <button type="button" class="doom-overlay__close" id="doom-close">Close</button>
-
-    <div class="doom-overlay__content">
-      <p class="doom-overlay__kicker">The Avengers will return</p>
-      <h2 class="doom-overlay__title" id="doom-title">Avengers Doomsday is coming</h2>
-
-      <div class="doom-timer" role="timer" aria-label="Time remaining until 17 December 2027 at 11:00 AM Bangladesh time">
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="years">00</span><span class="doom-unit__label">Years</span></div>
-        <span class="doom-timer__sep" aria-hidden="true">:</span>
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="months">00</span><span class="doom-unit__label">Months</span></div>
-        <span class="doom-timer__sep" aria-hidden="true">:</span>
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="days">00</span><span class="doom-unit__label">Days</span></div>
-        <span class="doom-timer__sep" aria-hidden="true">:</span>
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="hours">00</span><span class="doom-unit__label">Hours</span></div>
-        <span class="doom-timer__sep" aria-hidden="true">:</span>
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="minutes">00</span><span class="doom-unit__label">Minutes</span></div>
-        <span class="doom-timer__sep" aria-hidden="true">:</span>
-        <div class="doom-unit"><span class="doom-unit__num" data-unit="seconds">00</span><span class="doom-unit__label">Seconds</span></div>
-      </div>
-
-      <p class="doom-overlay__target">Doom will tear this world apart</p>
-      <p class="doom-overlay__done" hidden>The hour has come.</p>
-    </div>
-  </div>
 
 </body>
 </html>
