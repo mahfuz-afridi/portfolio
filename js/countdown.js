@@ -11,6 +11,7 @@
   var MINUTE = 60 * SECOND;
   var HOUR = 60 * MINUTE;
   var DAY = 24 * HOUR;
+  var MONTH = 30 * DAY;
 
   var fab = document.getElementById('doom-fab');
   var overlay = document.getElementById('doom-countdown');
