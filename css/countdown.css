@@ -3,6 +3,7 @@
    ===================================================== */
 
 /* ----- Floating trigger (bottom-right) ----- */
+/*
 .doom-fab {
   position: fixed;
   right: max(18px, env(safe-area-inset-right, 0px));
