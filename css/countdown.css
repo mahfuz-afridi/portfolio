@@ -22,6 +22,16 @@
     opacity 0.5s ease, visibility 0.5s ease;
 }
 
+/* Avengers logo inside the floating button */
+.doom-fab__img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  pointer-events: none; /* click button-e-i jabe, logo-te na */
+}
+
+
 .doom-fab[hidden] {
   display: none;
 }
