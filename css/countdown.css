@@ -1,9 +1,8 @@
 /* =====================================================
-   countdown.css: floating trigger + full-screen countdown overlay
+   countdown.css: floating Avengers logo + full-screen countdown overlay
    ===================================================== */
 
-/* ----- Floating trigger (bottom-right) ----- */
-/*
+/* ----- Floating trigger (bottom-right): only the logo, no background ----- */
 .doom-fab {
   position: fixed;
   right: max(18px, env(safe-area-inset-right, 0px));
@@ -11,27 +10,14 @@
   z-index: 900;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   padding: 0;
-  border: 1px solid rgba(57, 255, 20, 0.25);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #173a1d 0%, #060d08 72%);
+  border: none;
+  background: none;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(57, 255, 20, 0.12);
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease,
-    opacity 0.5s ease, visibility 0.5s ease;
+  transition: transform 0.35s ease, opacity 0.5s ease, visibility 0.5s ease;
 }
-
-/* Avengers logo inside the floating button */
-.doom-fab__img {
-  display: block;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  pointer-events: none; /* click button-e-i jabe, logo-te na */
-}
-
 
 .doom-fab[hidden] {
   display: none;
@@ -39,14 +25,23 @@
 
 .doom-fab:hover,
 .doom-fab:focus-visible {
-  transform: translateY(-2px) scale(1.06);
-  border-color: rgba(57, 255, 20, 0.7);
-  box-shadow: 0 0 22px rgba(57, 255, 20, 0.45), 0 0 48px rgba(57, 255, 20, 0.16);
+  transform: translateY(-2px) scale(1.08);
 }
 
+/* Keyboard focus outline only, so it does not show on mouse click */
 .doom-fab:focus-visible {
-  outline: 2px solid #39ff14;
+  outline: 2px solid #d9d9d4;
   outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Avengers logo */
+.doom-fab__img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 /* Fade the trigger away while the overlay is open; it returns on close */
@@ -265,10 +260,6 @@ html.doom-open {
 
 /* Phones: keep one line, just tighter spacing and smaller labels */
 @media (max-width: 640px) {
-  .doom-overlay__video {
-    object-position: 62% center;
-  }
-
   .doom-timer {
     gap: 0.4rem;
   }
