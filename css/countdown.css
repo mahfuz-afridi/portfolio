@@ -25,8 +25,8 @@
 /* Avengers logo inside the floating button */
 .doom-fab__img {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   pointer-events: none; /* click button-e-i jabe, logo-te na */
 }
